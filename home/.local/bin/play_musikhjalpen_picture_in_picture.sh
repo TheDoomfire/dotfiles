@@ -2,14 +2,18 @@
 
 URL="https://www.svtplay.se/video/KLJrEGW/musikhjalpen"
 
-# TODO: Add this to a file instead. So I wont have to scrape it daily.
-read -r START_DATE_MUSIKHJALPEN END_DATE_MUSIKHJALPEN < <(./musikhjalpen_dates.sh)
+# THIS_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Only run between the start and end date (inclusive)
-TODAY=$(date +%F)
-if [[ "$TODAY" < "$START_DATE_MUSIKHJALPEN" || "$TODAY" > "$END_DATE_MUSIKHJALPEN" ]]; then
-    exit 0
-fi
+# TODO: FIX THIS!!
+
+# # TODO: Add this to a file instead. So I wont have to scrape it daily.
+# read -r START_DATE_MUSIKHJALPEN END_DATE_MUSIKHJALPEN < <(./musikhjalpen_dates.sh)
+#
+# # Only run between the start and end date (inclusive)
+# TODAY=$(date +%F)
+# if [[ "$TODAY" < "$START_DATE_MUSIKHJALPEN" || "$TODAY" > "$END_DATE_MUSIKHJALPEN" ]]; then
+#     exit 0
+# fi
 
 firefox --new-window "$URL" &
 sleep 10
