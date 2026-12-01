@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Exec=/home/albin/.local/bin/autostart.sh
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
+Hidden=false
+Name[en_GB]=Boot Tasks
+Comment[en_GB]=Run the main .sh file where everything is that is needed for startup.
+X-GNOME-Autostart-Delay=10

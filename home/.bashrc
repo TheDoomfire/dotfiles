@@ -25,7 +25,7 @@
 
 
 # ------ Variables ------
-# Find the variables in ~/.profile
+source ~/.config/shell/env.sh
 
 # ------ Imports ------
 source ~/.local/bin/newproject.sh
@@ -352,13 +352,19 @@ distroupdate() {
 }
 
 reloading() {
-  # Asks for the password upfront if the timestamp has expired
-  sudo -v
-  cprint info "Reloading bashrc..."
-  source ~/.bashrc
-  cprint info "Reloading keyd..."
-  sudo keyd reload
-  cprint success "Finished reloading!"
+    # Asks for the password upfront if the timestamp has expired
+    sudo -v
+
+    cprint info "Reloading bashrc..."
+    source ~/.bashrc
+
+    cprint info "Reloading keyd..."
+    sudo keyd reload
+
+    cprint info "Reloading tmux config..."
+    tmux source "$HOME/.tmux.conf"
+
+    cprint success "Finished reloading!"
 }
 
 # Create a combined audio sink. Check sound and enable it.
@@ -596,6 +602,20 @@ make-appimages() {
     fi
 }
 
+# Homelab task runner helper
+hl() {
+    local target_dir="${HOMELAB_DIR}"
+    
+    if [ -z "$target_dir" ] || [ ! -d "$target_dir" ]; then
+        echo "Error: \$HOMELAB_DIR is not set or directory does not exist ($target_dir)" >&2
+        return 1
+    fi
+
+    pushd "$target_dir" > /dev/null
+    task "$@"
+    popd > /dev/null
+}
+
 # --- TESTING ---
 friend() {
   cprint "This is a test"
@@ -629,5 +649,4 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# Pi
 export PATH="$HOME/.local/bin:$PATH"
