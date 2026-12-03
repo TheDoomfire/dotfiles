@@ -17,7 +17,6 @@ bash "$FAUGUS_TO_ESDE_FILE_DIR"
 
 
 if [ "$console_mode" != "true" ]; then
-    echo "Controller mode is disabled. Exiting."
     exit 0
 fi
 
@@ -33,7 +32,6 @@ if [ "$current_date" -ge 1120 ] && [ "$current_date" -le 1231 ]; then
 
         if [ "$today" -ge "$start_num" ] && [ "$today" -le "$end_num" ]; then
             bash "$THIS_SCRIPT_DIR/play_musikhjalpen_picture_in_picture.sh"
-            echo "Today is musikhjalpen."
         fi
 
     fi

@@ -1,6 +1,7 @@
 #!/bin/bash
 
-URL="https://www.svtplay.se/video/KLJrEGW/musikhjalpen"
+# URL="https://www.svtplay.se/video/KLJrEGW/musikhjalpen"
+# URL="https://www.svtplay.se/"
 
 # THIS_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -15,24 +16,27 @@ URL="https://www.svtplay.se/video/KLJrEGW/musikhjalpen"
 #     exit 0
 # fi
 
-firefox --new-window "$URL" &
-sleep 10
+echo "Start of script"
 
-WID=$(xdotool search --onlyvisible --class firefox | tail -1)
-xdotool windowactivate --sync "$WID"
-sleep 1
+BASE_URL="https://www.svtplay.se/musikhjalpen" 
+
+URL=$(curl -s $BASE_URL \
+  | grep -oP 'href="\K/video/[^"]*musikhjalpen[^"]*video=visa' | head -n1)
+
+firefox --new-window "https://www.svtplay.se$URL"
+sleep 6
 
 # Quick find (links only): ' then the link text, then Enter follows the link
 xdotool key apostrophe
 sleep 0.5
-xdotool type --delay 100 "Spela"
+xdotool type --delay 200 "Spela"
 sleep 0.5
 xdotool key Return
 sleep 6          # wait for the player to load and start
 
 # Picture-in-Picture shortcut
 setxkbmap us
-sleep 0.5
+sleep 3
 xdotool key ctrl+shift+bracketright
 sleep 1
 setxkbmap se
