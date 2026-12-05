@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 console_mode=true
+# console_mode=false
 
 if [ -f "$HOME/.bashrc" ]; then
     source "$HOME/.bashrc"

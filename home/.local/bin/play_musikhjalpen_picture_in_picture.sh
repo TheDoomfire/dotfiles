@@ -23,7 +23,10 @@ BASE_URL="https://www.svtplay.se/musikhjalpen"
 URL=$(curl -s $BASE_URL \
   | grep -oP 'href="\K/video/[^"]*musikhjalpen[^"]*video=visa' | head -n1)
 
-firefox --new-window "https://www.svtplay.se$URL"
+# firefox --new-window "https://www.svtplay.se$URL"
+# All this thing after is so firefox has permission.
+firefox --new-window "https://www.svtplay.se$URL" >/dev/null 2>&1 &
+# xdotool search --sync --onlyvisible --class firefox | head -1 | xargs -I{} xdotool windowactivate --sync {}
 sleep 6
 
 # Quick find (links only): ' then the link text, then Enter follows the link
